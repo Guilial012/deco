@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>DECO</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div id="alert-container"></div>
+
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="topbar-content">
+      <h1>DECO</h1>
+      <p>Status da sua rede</p>
+    </div>
+  </header>
+
+  <!-- CONTEÚDO -->
+  <main class="container">
+
+    <!-- STATUS DA REDE -->
+    <section class="card highlight" id="section-status">
+      <header class="section-header">
+        <h2>Status da Rede</h2>
+      </header>
+
+      <div class="grid">
+        <div class="metric">
+          <span>Conexão</span>
+          <strong id="net-status">-</strong>
+        </div>
+
+        <div class="metric">
+          <span>Latência</span>
+          <strong id="net-latency">-</strong>
+        </div>
+
+        <div class="metric">
+          <span>Perda</span>
+          <strong id="net-loss">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- VELOCIDADE -->
+    <section class="card" id="section-speed">
+      <header class="section-header">
+        <h2>Velocidade</h2>
+      </header>
+
+      <div class="grid">
+        <div class="metric">
+          <span>Download</span>
+          <strong id="speed-down">-</strong>
+        </div>
+
+        <div class="metric">
+          <span>Upload</span>
+          <strong id="speed-up">-</strong>
+        </div>
+
+        <div class="metric">
+          <span>Ping</span>
+          <strong id="speed-ping">-</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISPOSITIVOS -->
+    <section class="card" id="section-devices">
+      <header class="card-header">
+        <h2>Dispositivos</h2>
+        <button class="btn" id="btn-refresh">Atualizar</button>
+      </header>
+
+      <!-- estado vazio -->
+      <div id="devices-empty" class="empty-state">
+        Nenhum dispositivo carregado.
+      </div>
+
+      <!-- lista -->
+      <div id="devices-list"></div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
